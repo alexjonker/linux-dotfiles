@@ -158,4 +158,4 @@ auth_backoff_base_ms = 750
 auth_backoff_max_seconds = 12
 hide_cursor = false
 allow_empty_password = true
-suspend_seconds = 5
+#suspend_seconds = 5
