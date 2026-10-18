@@ -20,7 +20,6 @@
 
 .vibepanel-tooltip {
   background-color: var(--bg);
-  margin-left: 5.5px;
   border-width: 4.5px;
   border-color: var(--accent);
   border-style: solid;
@@ -28,9 +27,7 @@
 
 .popover {
   background-color: var(--bg);
-  margin-left: 4px;
   border-width: 5px;
-  border-left-width: 0px;
   border-color: var(--accent);
 }
 

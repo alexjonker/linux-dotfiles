@@ -19,6 +19,9 @@ background_opacity = 1.0 # 0.0 = transparent (islands), 1.0 = solid
 # background_color = "#ff0000"
 # outline = true         # Override theme.outline for the bar (omit = inherit)
 
+[polkit]
+enabled = true
+
 [widgets]
 left = [
   "custom-workspace",
