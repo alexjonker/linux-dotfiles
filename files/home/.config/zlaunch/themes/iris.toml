@@ -1,6 +1,6 @@
 # Gruvbox Dark theme for zlaunch
 # Based on https://github.com/morhetz/gruvbox
-name = "gruvbox"
+name = "iris"
 
 # Window settings
 window_background = "#282828b3"      # bg0 with transparency
@@ -35,7 +35,7 @@ empty_state_color = "#928374"        # gray
 [font]
 font_family = "CaskaydiaCove Nerd Font Mono"
 mono_font_family = "CaskaydiaCove Nerd Font Mono"
-font_size = 20
+font_size = 15
 
 [calculator]
 icon_background = "#83a59826"        # Aqua
