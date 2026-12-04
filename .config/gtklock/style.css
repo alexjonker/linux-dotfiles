@@ -1,0 +1,103 @@
+/* gtklock - classic Redmond-aspen dialog, same palette as waybar/style.css and wofi */
+
+@define-color face   #3b3e3f;
+@define-color well   #2d2e30;
+@define-color light  #5a5e60;
+@define-color shade  #2b2d2e;
+@define-color dark   #111213;
+@define-color fg     #eeeeec;
+@define-color dim    #949695;
+@define-color crit   #cc0000;
+
+* {
+  font-family: "Less Perfect DOS VGA", "Symbols Nerd Font Mono", monospace;
+  font-size: 16px;
+  color: @fg;
+  border-radius: 0;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  outline: none;
+}
+
+/* Desktop behind the dialog: the current wallpaper (passed by lock.sh),
+   falling back to the flat desktop grey */
+window {
+  background-color: @well;
+  background-size: cover;
+  background-position: center;
+}
+
+/* The dialog: a raised panel */
+#window-box {
+  background-color: @face;
+  border: 1px solid;
+  border-color: @light @dark @dark @light;
+  box-shadow: inset -1px -1px 0 @shade;
+  padding: 14px 18px 16px 18px;
+}
+
+#clock-label {
+  font-size: 40px;
+  color: @fg;
+}
+#date-label {
+  color: @dim;
+  margin-bottom: 12px;
+}
+
+/* Etched groove between the clock and the password row */
+#groove {
+  min-height: 2px;
+  background-color: transparent;
+  border-top: 1px solid @shade;
+  border-bottom: 1px solid @light;
+  margin-bottom: 14px;
+}
+
+#input-label {
+  color: @fg;
+}
+
+/* Sunken text field */
+#input-field {
+  background-color: @well;
+  color: @fg;
+  caret-color: @fg;
+  border: 1px solid;
+  border-color: @shade @light @light @shade;
+  box-shadow: inset 1px 1px 0 @dark;
+  padding: 4px 6px;
+  min-height: 0;
+}
+#input-field:focus {
+  box-shadow: inset 1px 1px 0 @dark;
+}
+
+/* Raised push button, pressed-in when clicked */
+#unlock-button {
+  background-color: @face;
+  background-image: none;
+  border: 1px solid;
+  border-color: @light @dark @dark @light;
+  box-shadow: inset -1px -1px 0 @shade;
+  padding: 4px 18px;
+  min-height: 0;
+}
+#unlock-button:hover {
+  background-color: @face;
+}
+#unlock-button:active {
+  border-color: @dark @light @light @dark;
+  box-shadow: inset 1px 1px 0 @shade;
+  padding: 5px 17px 3px 19px;
+}
+#unlock-button label {
+  color: @fg;
+}
+
+#error-label {
+  color: @crit;
+}
+#warning-label {
+  color: #f57900;
+}

@@ -1,0 +1,19 @@
+/* Power menu: the classic theme, bigger, no search field. */
+@import "classic"
+
+* {
+  font: "Less Perfect DOS VGA 14";
+}
+window {
+  width: 280px;
+}
+mainbox {
+  children: [ listview ];
+}
+listview {
+  lines: 5;
+  fixed-height: false;
+}
+element {
+  padding: 10px 16px;
+}

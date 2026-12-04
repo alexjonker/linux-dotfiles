@@ -1,0 +1,167 @@
+/* Classic look matching the Redmond-aspen GTK theme (~/.themes/Redmond-aspen)
+ *
+ * Layout rule: every box in the bar (power button, workspace buttons, media,
+ * clock, volume, backlight, network, battery) has the SAME margin, border,
+ * and padding, so all edges line up. Clickable = raised; not clickable, the active
+ * workspace and paused media = sunken. Widths come only from the bar width minus margins; heights from padding.
+ * Note: waybar custom modules don't stretch to the bar width in a vertical bar, so the
+ * power and tray buttons are built-in "clock" modules showing just an icon (#clock.power,
+ * #clock.traytoggle). */
+
+@define-color face      #3b3e3f;  /* button / panel face   */
+@define-color well      #2d2e30;  /* sunken field          */
+@define-color light     #5a5e60;  /* bevel highlight       */
+@define-color shade     #2b2d2e;  /* inner shadow          */
+@define-color dark      #111213;  /* outer shadow          */
+@define-color fg        #eeeeec;
+@define-color dim       #949695;
+@define-color select    #145ba6;  /* selection blue        */
+@define-color warn      #f57900;
+@define-color crit      #cc0000;
+
+* {
+  font-family: "Less Perfect DOS VGA", "Symbols Nerd Font Mono", "Symbols Nerd Font", monospace;
+  font-size: 15px;
+  font-weight: normal;
+  border-radius: 0;
+  min-height: 0;
+  min-width: 0;
+  box-shadow: none;
+  text-shadow: none;
+  background-image: none;
+}
+
+/* Raised taskbar */
+window#waybar {
+  background-color: @face;
+  color: @fg;
+  border-style: solid;
+  border-width: 0 2px 0 0;
+  border-color: @dark;
+  box-shadow: inset 1px 1px 0 @light, inset -1px 0 0 @shade;
+}
+
+/* Breathing room at the very top and bottom of the bar */
+window#waybar > box {
+  padding: 3px 0;
+}
+
+/* ---- One box size for everything ---- */
+.module,
+#workspaces button {
+  margin: 2px 4px;
+  padding: 5px 2px;
+  border: 1px solid;
+}
+
+/* Clickable boxes are raised buttons; see the sunken rule below for the rest. */
+.module,
+#workspaces button {
+  background-color: @face;
+  color: @fg;
+  border-color: @light @dark @dark @light;
+  box-shadow: inset -1px -1px 0 @shade;
+}
+.module:hover,
+#workspaces button:hover {
+  background-color: @face;
+  color: @fg;
+}
+
+/* Sunken: things you can't click (the time, the open tray holder),
+   the active workspace, and the media player while paused/stopped */
+#clock.time,
+#tray,
+#mpris.paused,
+#mpris.stopped {
+  background-color: @well;
+  border-color: @shade @light @light @shade;
+  box-shadow: inset 1px 1px 0 @dark;
+}
+
+/* Workspaces container is just a holder - no box of its own */
+#workspaces {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+#workspaces button {
+  transition: none;
+}
+/* Active workspace: pressed in. Same total padding, text nudged 1px down-right */
+#workspaces button.active {
+  background-color: @well;
+  border-color: @dark @light @light @dark;
+  box-shadow: inset 1px 1px 0 @shade;
+  padding: 6px 1px 4px 3px;
+}
+#workspaces button.urgent {
+  background-color: @select;
+  color: #ffffff;
+}
+
+/* ---- Per-module colours ---- */
+#mpris.paused {
+  color: @dim;
+}
+
+#wireplumber.muted {
+  color: @dim;
+}
+
+#network.disconnected {
+  color: @dim;
+}
+
+#battery.warning:not(.charging) {
+  color: @warn;
+}
+#battery.critical:not(.charging) {
+  color: #ffffff;
+  background-color: @crit;
+  animation: blink 0.6s steps(1) infinite alternate;
+}
+@keyframes blink {
+  to { background-color: @well; color: @crit; }
+}
+
+tooltip {
+  background-color: #ffffe1;
+  color: #000000;
+  border: 1px solid #000000;
+}
+tooltip label {
+  color: #000000;
+}
+
+/* ---- System tray (inside the click-to-open drawer) ---- */
+#tray {
+  padding: 6px 2px;
+}
+#tray > .needs-attention {
+  background-color: @select;
+}
+/* Right-click menus of tray apps: classic raised menu */
+#tray menu {
+  background-color: @face;
+  border: 1px solid;
+  border-color: @light @dark @dark @light;
+  padding: 2px;
+}
+#tray menu menuitem {
+  padding: 4px 10px;
+  color: @fg;
+}
+#tray menu menuitem:hover {
+  background-color: @light;
+  color: #ffffff;
+}
+#tray menu separator {
+  min-height: 0;
+  border-top: 1px solid @shade;
+  border-bottom: 1px solid @light;
+  margin: 3px 0;
+}

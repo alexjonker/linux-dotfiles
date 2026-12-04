@@ -1,0 +1,95 @@
+/* Classic Redmond-aspen theme for rofi - same palette as waybar, gtklock and mango.
+ * rofi borders are one colour per element, so the two-tone bevels are built from
+ * two nested elements: outer = light top/left, inner = dark bottom/right. */
+
+* {
+  face:  #3b3e3f;
+  well:  #2d2e30;
+  light: #5a5e60;
+  shade: #2b2d2e;
+  dark:  #111213;
+  fg:    #eeeeec;
+  dim:   #949695;
+
+  font: "Less Perfect DOS VGA 12";
+  background-color: transparent;
+  text-color: @fg;
+  border-color: @dark;
+  spacing: 0;
+}
+
+/* Raised panel: light top/left edge here, dark bottom/right edge on mainbox */
+window {
+  location: center;
+  anchor: center;
+  width: 420px;
+  background-color: @face;
+  border: 1px 0px 0px 1px;
+  border-color: @light;
+}
+mainbox {
+  border: 0px 1px 1px 0px;
+  border-color: @dark;
+  padding: 6px;
+  spacing: 6px;
+  children: [ inputbar, listview ];
+}
+
+/* Sunken search field: dark top/left here, light bottom/right on the entry */
+inputbar {
+  background-color: @well;
+  border: 1px 0px 0px 1px;
+  border-color: @dark;
+  children: [ prompt, entry ];
+}
+prompt {
+  padding: 5px 0px 5px 8px;
+  text-color: @dim;
+}
+entry {
+  padding: 5px 8px;
+  border: 0px 1px 1px 0px;
+  border-color: @light;
+  placeholder: "Type to search";
+  placeholder-color: @dim;
+  cursor: text;
+}
+
+listview {
+  lines: 8;
+  columns: 1;
+  fixed-height: true;
+  scrollbar: false;
+  spacing: 0;
+}
+
+element {
+  padding: 6px 10px;
+  spacing: 10px;
+  cursor: pointer;
+}
+element normal.normal,
+element alternate.normal,
+element normal.active,
+element alternate.active,
+element normal.urgent,
+element alternate.urgent {
+  background-color: transparent;
+  text-color: @fg;
+}
+/* Hover selects (hover-select in config.rasi), so this is the hover highlight too */
+element selected.normal,
+element selected.active,
+element selected.urgent {
+  background-color: @light;
+  text-color: #ffffff;
+}
+element-icon {
+  size: 20px;
+  cursor: inherit;
+}
+element-text {
+  vertical-align: 0.5;
+  text-color: inherit;
+  cursor: inherit;
+}

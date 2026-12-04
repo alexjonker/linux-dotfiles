@@ -1,0 +1,178 @@
+{
+  "layer": "top",
+  "position": "left",
+  "reload_style_on_change": true,
+  "width": 48,
+  "margin-left": 0,
+  "margin-right": 0,
+  "margin-top": 0,
+  "margin-bottom": 0,
+  "spacing": 0,
+  "gtk-layer-shell": true,
+  "output": ["HDMI-A-1", "eDP-1", "LVDS-1"],
+
+
+  "modules-left": [
+    "clock#power",
+    "ext/workspaces",
+    "mpris"
+  ],
+
+  "modules-center": [
+    "clock#time"
+  ],
+
+  "modules-right": [
+    "group/traydrawer",
+    "clock#notifications",
+    "wireplumber",
+    "backlight",
+    //"bluetooth",
+    "network",
+    "power-profiles-daemon",
+    "battery"
+  ],
+
+  "clock#power": {
+    "format": "󰤆",
+    "interval": 3600,
+    "tooltip": false,
+    "on-click": "~/.config/waybar/scripts/power-menu.sh"
+  },
+
+  "clock#time": {
+    "format": "{:%d\n%m\n──\n%H\n%M}",
+    "justify": "center",
+    //"rotate": 90,
+    "tooltip": false
+  },
+
+  "ext/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "1": "1", "2": "2", "3": "3", "4": "4", "5": "5",
+      "6": "6", "7": "7", "8": "8", "9": "9",
+      "overview": "",
+      "default": ""
+    },
+    "on-click": "activate",
+    "ignore-hidden": true,
+    "sort-by-id": true
+  },
+
+  "mpris": {
+    "format": "{artist}-{title}",
+    "format-playing": "󰏤 {artist}-{title}",
+    "format-paused": "󰐊 {artist}-{title}",
+    "rotate": 90,
+    "max-length": 18,
+    "min-length": 18,
+    "on-click": "playerctl play-pause",
+    "on-scroll-up": "playerctl previous",
+    "on-scroll-down": "playerctl next",
+    "tooltip": false
+  },
+
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "format-icons": {
+      "power-saver": "",
+      "balanced": "",
+      "performance": "",
+      "default": ""
+    },
+    "tooltip": false
+  },
+
+  "battery": {
+    "states": {
+      "good": 60,
+      "warning": 30,
+      "critical": 15
+    },
+
+    "format": "{icon}",
+    "format-alt": "{icon}\n{capacity}",
+    "justify": "center",
+    "format-icons": {
+      "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+      "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"],
+      "plugged": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+    },
+    "tooltip": false
+  },
+
+  "network": {
+    "format-wifi": "{icon}",
+    "justify": "center",
+    "format-ethernet": "󰈀",
+    "format-icons": ["󰤯", "󰤟", "󰤢", "󰤨"],
+    "format-disconnected": "󰪎",
+    "on-click": "footclient -e nmtui",
+    "interval": 3,
+    "tooltip": false
+  },
+
+  "bluetooth": {
+    "format": "{icon}",
+    "format-icons": ["", "󰤾", "󰥀", "󰥄", "󰥈"],
+    "format-connected-battery": "󰋋",
+    "tooltip": false,
+    "on-click": "blueman-manager"
+  },
+
+  "backlight": {
+    "device": "intel_backlight",
+    "format-alt": "{icon}",
+    "format": "{icon}\n{percent}",
+    "justify": "center",
+    "format-icons": ["", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    "tooltip": false
+  },
+
+  "clock#notifications": {
+    "locale": "C.UTF-8",
+    "format": "",
+    "interval": 3600,
+    "tooltip": true,
+    "tooltip-format": "Notifications\nRight-click: do not disturb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw"
+  },
+
+  "group/traydrawer": {
+    "orientation": "inherit",
+    "drawer": {
+      "click-to-reveal": true,
+      "transition-duration": 0,
+      "transition-left-to-right": true
+    },
+    "modules": ["clock#traytoggle", "tray"]
+  },
+
+  "clock#traytoggle": {
+    "format": "",
+    "interval": 3600,
+    "tooltip": true,
+    "tooltip-format": "System tray"
+  },
+
+  "tray": {
+    "icon-size": 16,
+    "spacing": 6,
+    "show-passive-items": true
+  },
+
+  "wireplumber": {
+    "format": "{icon}\n{volume}",
+    "format-muted": "",
+    "format-icons": ["", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+    "justify": "center",
+    "max-volume": 100,
+    "scroll-step": 1,
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "on-click-middle": "blueman-manager",
+    "tooltip": false
+  }
+
+}

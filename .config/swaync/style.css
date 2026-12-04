@@ -1,0 +1,195 @@
+/* swaync - classic Redmond-aspen look, same palette as waybar, rofi and gtklock.
+ * Loads swaync's default stylesheet for layout, then overrides colours/shapes. */
+@import url("file:///etc/xdg/swaync/style.css");
+
+:root {
+  --face:  #3b3e3f;
+  --well:  #2d2e30;
+  --light: #5a5e60;
+  --shade: #2b2d2e;
+  --dark:  #111213;
+  --fg:    #eeeeec;
+  --dim:   #949695;
+  --crit:  #cc0000;
+
+  /* swaync's own variables */
+  --cc-bg: #3b3e3f;
+  --noti-border-color: #5a5e60;
+  --noti-bg: 59, 62, 63;
+  --noti-bg-alpha: 1;
+  --noti-bg-darker: #2d2e30;
+  --noti-bg-hover: #45484a;
+  --noti-bg-focus: #45484a;
+  --noti-close-bg: #3b3e3f;
+  --noti-close-bg-hover: #3b3e3f;
+  --text-color: #eeeeec;
+  --text-color-disabled: #949695;
+  --bg-selected: #5a5e60;
+  --notification-icon-size: 32px;
+  --border: 1px solid #5a5e60;
+  --border-radius: 0;
+  --notification-shadow: none;
+  --font-size-body: 14px;
+  --font-size-summary: 15px;
+  --hover-transition: none;
+  --group-collapse-transition: none;
+}
+
+* {
+  font-family: "Less Perfect DOS VGA", "Symbols Nerd Font Mono", "Symbols Nerd Font", monospace;
+  border-radius: 0;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  transition: none;
+}
+
+/* ---------- shared bevels ---------- */
+/* raised: light top/left, dark bottom/right */
+.notification-row .notification-background .notification,
+.control-center,
+.close-button,
+.notification-action > button,
+.widget-title > button,
+.notification-group .notification-group-close-button .close-button {
+  background-color: var(--face);
+  background-image: none;
+  border: 1px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+  box-shadow: inset -1px -1px 0 var(--shade);
+  color: var(--fg);
+}
+/* pressed: inverted */
+.close-button:active,
+.notification-action > button:active,
+.widget-title > button:active {
+  border-color: var(--dark) var(--light) var(--light) var(--dark);
+  box-shadow: inset 1px 1px 0 var(--shade);
+  background-color: var(--face);
+}
+.close-button:hover,
+.notification-action > button:hover,
+.widget-title > button:hover {
+  background-color: var(--face);
+}
+
+/* ---------- popups ---------- */
+.notification-row .notification-background {
+  padding: 4px 6px;
+}
+.notification-row .notification-background .notification {
+  padding: 2px;
+}
+.notification-row .notification-background .notification .notification-default-action {
+  border-radius: 0;
+  padding: 6px;
+}
+.notification-row .notification-background .notification .notification-default-action:hover {
+  background-color: var(--face);
+}
+.notification-row .notification-background .notification .notification-default-action:not(:only-child) {
+  border-radius: 0;
+}
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+  color: #ffffff;
+}
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+  color: var(--dim);
+}
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .body {
+  color: var(--fg);
+}
+/* critical: red summary text, red outer edge */
+.notification-row .notification-background .notification.critical {
+  border-color: var(--crit) var(--dark) var(--dark) var(--crit);
+}
+.notification-row .notification-background .notification.critical .summary {
+  color: #ff5555;
+}
+/* progress bars: sunken track, grey fill */
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar trough {
+  background-color: var(--well);
+  border: 1px solid;
+  border-color: var(--shade) var(--light) var(--light) var(--shade);
+  border-radius: 0;
+  min-height: 10px;
+}
+.notification-row .notification-background .notification .notification-default-action .notification-content progressbar progress {
+  background-color: var(--light);
+  border-radius: 0;
+  min-height: 10px;
+}
+
+/* action buttons under a notification */
+.notification-row .notification-background .notification .notification-alt-actions {
+  padding: 4px 6px 6px 6px;
+}
+.notification-action > button {
+  margin: 0 2px;
+  padding: 3px 10px;
+}
+
+/* little close button: raised square with an x */
+.close-button {
+  min-width: 18px;
+  min-height: 18px;
+  margin: 6px;
+  padding: 0;
+  color: var(--fg);
+}
+
+/* ---------- control center ---------- */
+.control-center {
+  padding: 6px;
+}
+/* the list sits in a sunken well */
+.control-center .control-center-list {
+  background-color: var(--well);
+  border: 1px solid;
+  border-color: var(--shade) var(--light) var(--light) var(--shade);
+  box-shadow: inset 1px 1px 0 var(--dark);
+}
+.control-center .control-center-list-placeholder {
+  color: var(--dim);
+}
+.control-center .control-center-list .notification {
+  box-shadow: inset -1px -1px 0 var(--shade);
+}
+
+.widget {
+  margin: 4px 2px;
+}
+.widget-title > label {
+  font-size: 16px;
+  color: #ffffff;
+}
+.widget-title > button {
+  padding: 3px 12px;
+}
+.widget-dnd label {
+  font-size: 14px;
+  color: var(--fg);
+}
+/* DND switch: sunken track, raised square knob; grey track when on */
+.widget-dnd switch {
+  background-color: var(--well);
+  background-image: none;
+  border: 1px solid;
+  border-color: var(--shade) var(--light) var(--light) var(--shade);
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--dark);
+}
+.widget-dnd switch:checked {
+  background-color: var(--light);
+}
+.widget-dnd switch slider {
+  background-color: var(--face);
+  border: 1px solid;
+  border-color: var(--light) var(--dark) var(--dark) var(--light);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* notification groups (several from one app) */
+.notification-group .notification-group-headers .notification-group-header {
+  color: var(--fg);
+}

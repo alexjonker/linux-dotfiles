@@ -1,0 +1,15 @@
+configuration {
+  modi: "drun,run";
+  show-icons: true;
+  icon-theme: "Chicago95-tux";
+  drun-display-format: "{name}";
+  display-drun: "Run:";
+  display-run: "Cmd:";
+
+  /* Mouse: hovering selects a row, one left click launches it */
+  hover-select: true;
+  me-select-entry: "";
+  me-accept-entry: "MousePrimary";
+}
+
+@theme "classic"
